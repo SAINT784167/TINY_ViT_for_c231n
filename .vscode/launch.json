@@ -1,0 +1,64 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/train.py",
+            "args": ["--iters", "${input:numEpochs}"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "play",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/play.py",
+            "args": [
+                "${input:ckptName}",
+                "--val_ratio", "${input:valRatio}"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "test",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/test.py",
+            "args": [
+                "${input:ckptName}",
+                "${input:testDir}"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "numEpochs",
+            "type": "promptString",
+            "description": "Number of training epochs",
+            "default": "8000"
+        },
+        {
+            "id": "ckptName",
+            "type": "promptString",
+            "description": "Checkpoint filename (e.g. ckpt_iter000100.pt)",
+            "default": "ckpt_iter000100.pt"
+        },
+        {
+            "id": "valRatio",
+            "type": "promptString",
+            "description": "Validation sampling ratio (0~1)",
+            "default": "0.2"
+        },
+        {
+            "id": "testDir",
+            "type": "promptString",
+            "description": "Test image directory path",
+            "default": "datasets/images"
+        }
+    ]
+}
